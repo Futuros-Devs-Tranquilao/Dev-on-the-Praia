@@ -1,15 +1,15 @@
 <?php 
 
-    include_once '../config/database.php';
 
+    
     class Produto {
         private $conn;
         private $table = 'produtos'; //tabela que o guilherme e o matheus vão ter que criar
-
+        
         // abaixo aq vai iniciar a conexão com o banco de dados.
         public function __construct() {
-            $database = new Database();
-            $this->conn = $database->connect();
+            require('../config/database.php');
+            $this->conn = $db;
         
         }
 
