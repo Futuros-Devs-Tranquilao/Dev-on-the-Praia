@@ -37,7 +37,12 @@
 
         public function delete($id){
             $squery = 'SELECT * FROM'. $this->conn . 'WHERE produtoID = :id';
-            $sstmt = $this->conn 
+            $sstmt = $this->conn->prepare($squery);
+            $sstmt -> bindParam(':id',$id);
+            $sres = $sstmt -> execute();
+            
+            
+
             $query = 'DELETE FROM' . $this -> conn . 'WHERE produtoID = :id';
             $stmt = $this->conn->prepare($query);
             $stmt -> bindParam(':id', $id);
