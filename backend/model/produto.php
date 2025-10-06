@@ -23,16 +23,29 @@
             $stmt = $this->conn->prepare($query);
 
             //Faz o BIND (liga os valores aos placeholders ) - IMPORTANTE PRA DEDÉU PARA SEGURANÇA
-            $stmt->bindParam(';nome', $nome);
+            $stmt->bindParam(':nome', $nome);
             $stmt->bindParam(':preco', $preco);
             $stmt->bindParam(':estoque', $estoque);
-
+            
             //Executa a consulta
             if($stmt->execute()){
                 return true;
             }
             return false;
         
+        }
+
+        public function delete($id){
+            $squery = 'SELECT * FROM'. $this->conn . 'WHERE produtoID = :id';
+            $sstmt = $this->conn 
+            $query = 'DELETE FROM' . $this -> conn . 'WHERE produtoID = :id';
+            $stmt = $this->conn->prepare($query);
+            $stmt -> bindParam(':id', $id);
+            if($stmt -> execute()){
+                return true;
+            }
+            return false;
+
         }
     }
 
