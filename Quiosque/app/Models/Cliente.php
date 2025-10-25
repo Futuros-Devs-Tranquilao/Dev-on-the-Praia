@@ -7,10 +7,5 @@ class Cliente extends Model
 {
     use HasFactory;
 
-    // Adicione isso
-    protected $fillable = [
-        'nome',
-        'email',
-        'telefone',
-    ];
+    protected $fillable = ['nome','email','telefone',];
 }
