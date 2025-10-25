@@ -16,31 +16,22 @@
             --cor-mar-escuro: #007A9B;
             --cor-texto: #333;
         }
-
         body {
-            background-color: var(--cor-areia); /* Fundo cor de areia */
+            background-color: var(--cor-areia);
             color: var(--cor-texto);
             display: flex;
             flex-direction: column;
             min-height: 100vh;
         }
-
         .navbar-quiosque {
-            background-color: var(--cor-mar); /* Barra de navegação azul */
+            background-color: var(--cor-mar);
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
-
         .navbar-quiosque .navbar-brand,
         .navbar-quiosque .nav-link {
-            color: #fff !important; /* Texto branco na barra */
+            color: #fff !important;
             font-weight: 500;
         }
-
-        .navbar-quiosque .nav-link:hover {
-            color: var(--cor-areia) !important;
-        }
-
-        /* Botões primários com a cor do mar */
         .btn-primary {
             background-color: var(--cor-mar);
             border-color: var(--cor-mar);
@@ -49,23 +40,19 @@
             background-color: var(--cor-mar-escuro);
             border-color: var(--cor-mar-escuro);
         }
-
-        /* Cards para os formulários e tabelas */
         .card {
             border: none;
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             border-radius: 0.75rem;
         }
-        
         .content-wrapper {
-            flex-grow: 1; /* Faz o conteúdo principal crescer */
+            flex-grow: 1;
         }
-
         .footer-quiosque {
             background-color: #333;
             color: var(--cor-areia);
             padding: 1rem 0;
-            margin-top: auto; /* Empurra o rodapé para baixo */
+            margin-top: auto;
         }
     </style>
 </head>
@@ -73,21 +60,19 @@
 
     <nav class="navbar navbar-expand-lg navbar-quiosque">
         <div class="container">
-            <a class="navbar-brand" href="#">
-                <i class="bi bi-brightness-high-fill"></i> Quiosque do {!! "" !!}
+            <a class="navbar-brand" href="{{ route('home') }}"> <i class="bi bi-brightness-high-fill"></i>
+                Quiosque do {!! "" !!}
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('produtos.index') }}">
                             <i class="bi bi-box-seam"></i> Produtos
                         </a>
                     </li>
-                    
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('clientes.index') }}">
                             <i class="bi bi-people-fill"></i> Clientes

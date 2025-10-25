@@ -6,12 +6,17 @@ use App\Models\Cliente;
 use Illuminate\Http\Request;
 
 class ClienteController extends Controller
-{
+{/**
+ * Display a listing of the resource.
+ */
     public function index()
-    {
-        return response()->json(Cliente::all());
-    }
+{
+    // 1. Busca todos os clientes do banco de dados
+    $clientes = Cliente::all();
 
+    // 2. Retorna o arquivo de view e envia a variável $clientes para ele
+    return view('clientes.index', ['clientes' => $clientes]);
+}
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -22,6 +27,12 @@ class ClienteController extends Controller
 
         $cliente = Cliente::create($data);
         return response()->json($cliente, 201);
+    }
+
+    public function create()
+    {
+        // Este método apenas retorna o arquivo de view do formulário
+        return view('clientes.create');
     }
 
     public function show(Cliente $cliente)
