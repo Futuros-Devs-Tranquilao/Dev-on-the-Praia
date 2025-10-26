@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Cliente;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ClienteController extends Controller
 {/**
@@ -18,16 +19,25 @@ class ClienteController extends Controller
     return view('clientes.index', ['clientes' => $clientes]);
 }
     public function store(Request $request)
-    {
-        $data = $request->validate([
-            'nome' => 'required|string|max:255',
-            'email' => 'required|string|max:255',
-            'telefone' => 'required|string|max:255'
-        ]);
+{
+    // 1. VALIDAÇÃO CORRIGIDA:
+    $data = $request->validate([
+        'nome' => 'required|string|max:255',
+        
+        // Agora é 'nullable' (opcional), 'email' (formato válido) e 'unique' (único no banco)
+        'email' => 'nullable|email|max:255|unique:clientes', 
+        
+        // Agora é 'nullable' (opcional)
+        'telefone' => 'nullable|string|max:255', 
+    ]);
 
-        $cliente = Cliente::create($data);
-        return response()->json($cliente, 201);
-    }
+    // 2. CRIAÇÃO (Isso estava certo)
+    $cliente = Cliente::create($data);
+
+    // 3. RESPOSTA CORRIGIDA (Redirecionamento)
+    return redirect()->route('clientes.index')
+                     ->with('success', 'Cliente cadastrado com sucesso!');
+}
 
     public function create()
     {
@@ -41,20 +51,60 @@ class ClienteController extends Controller
     }
 
     public function update(Request $request, Cliente $cliente)
-    {
-        $data = $request->validate([
-            'nome' => 'required|string|max:255',
-            'email' => 'required|string|max:255',
-            'telefone' => 'required|string|max:255'
-        ]);
+{
+    // 1. VALIDAÇÃO:
+    // É quase igual à validação do 'store', mas com uma
+    // diferença importante na regra 'unique' do email.
+    $data = $request->validate([
+        'nome' => 'required|string|max:255',
 
-        $cliente->update($data);
-        return response()->json($cliente);
-    }
+        'email' => [
+            'nullable', // Permite que o campo seja vazio
+            'email',    // Deve ser um formato de e-mail válido
+            'max:255',
+            // AQUI ESTÁ A MUDANÇA:
+            // Verifica se o email é único, IGNORANDO o ID do próprio
+            // cliente que estamos editando (senão ele falha em si mesmo).
+            Rule::unique('clientes')->ignore($cliente->id), 
+        ],
 
+        'telefone' => 'nullable|string|max:255',
+    ]);
+
+    // 2. ATUALIZAÇÃO:
+    // Atualiza os dados do cliente no banco
+    $cliente->update($data);
+
+    // 3. REDIRECIONAMENTO: (A CORREÇÃO DO SEU PROBLEMA)
+    // Redireciona de volta para a lista com a mensagem de sucesso
+    return redirect()->route('clientes.index')
+                     ->with('success', 'Cliente atualizado com sucesso!');
+}
+
+    public function edit(Cliente $cliente)
+{
+    // O Laravel encontra o cliente pelo ID (o "5" da URL) automaticamente.
+    // Agora, nós retornamos a view de edição e passamos esse cliente para ela.
+    return view('clientes.edit', ['cliente' => $cliente]);
+}
+    
     public function destroy(Cliente $cliente)
-    {
+{
+    // 1. Deleta o cliente do banco de dados
+    // (O Laravel encontra o cliente pelo ID na URL automaticamente)
+    try {
+
         $cliente->delete();
-        return response()->json(['message' => 'Cliente deletado com sucesso']);
+
+        // 2. Redireciona de volta para a lista com a mensagem de sucesso
+        return redirect()->route('clientes.index')
+                         ->with('success', 'Cliente excluído com sucesso!');
+
+    } catch (\Exception $e) {
+        // Em caso de erro (ex: não pode excluir por causa de uma chave estrangeira)
+        return redirect()->route('clientes.index')
+                         ->with('error', 'Erro ao excluir o cliente.'); // Você pode usar 'error'
     }
+    
+}
 }

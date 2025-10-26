@@ -33,16 +33,22 @@
                             <td>R$ {{ number_format($produto->preco, 2, ',', '.') }}</td>
                             
                             <td class="text-center">
-                                <a href="{{ route('produtos.edit', $produto->id) }}" class="btn btn-warning btn-sm" title="Editar">
-                                    <i class="bi bi-pencil-fill"></i>
-                                </a>
+    
+    <a href="{{ route('produtos.show', $produto->id) }}" class="btn btn-info btn-sm" title="Ver Detalhes">
+        <i class="bi bi-eye-fill"></i> </a>
 
-                                <form action="{{ route('produtos.destroy', $produto->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este produto?')">
-                                    @csrf @method('DELETE') <button type="submit" class="btn btn-danger btn-sm" title="Excluir">
-                                        <i class="bi bi-trash-fill"></i>
-                                    </button>
-                                </form>
-                            </td>
+    <a href="{{ route('produtos.edit', $produto->id) }}" class="btn btn-warning btn-sm" title="Editar">
+        <i class="bi bi-pencil-fill"></i>
+    </a>
+    
+    <form action="{{ route('produtos.destroy', $produto->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este produto?')">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="btn btn-danger btn-sm" title="Excluir">
+            <i class="bi bi-trash-fill"></i>
+        </button>
+    </form>
+</td>
                         </tr>
                         @endforeach
                     </tbody>
