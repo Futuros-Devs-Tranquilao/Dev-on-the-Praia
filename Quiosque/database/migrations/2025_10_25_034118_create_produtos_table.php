@@ -9,20 +9,16 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-   public function up(): void
-{
-    Schema::create('produtos', function (Blueprint $table) {
-        $table->id();
-        $table->string('nome');
-        $table->text('descricao')->nullable();
-
-        // GARANTA QUE ESTA LINHA ESTEJA AQUI:
-        $table->decimal('preco', 10, 2); // (10, 2) é um bom formato para preço
-
-        $table->timestamps();
-    });
-
-}
+    public function up(): void
+    {
+        Schema::create('produtos', function (Blueprint $table) {
+            $table->id();
+            $table->string('nome');
+            $table->integer('quant');
+            $table->integer('quantDesejada'); 
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.

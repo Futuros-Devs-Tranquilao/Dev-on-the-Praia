@@ -61,7 +61,7 @@
     <nav class="navbar navbar-expand-lg navbar-quiosque">
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}"> <i class="bi bi-brightness-high-fill"></i>
-                Dev On The Beach
+                Quiosque do {!! "" !!}
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
