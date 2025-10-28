@@ -10,7 +10,22 @@
             <i class="bi bi-plus-lg"></i> Novo Produto
         </a>
     </div>
+<tbody>
+    @foreach($produtos as $produto)
+    <tr>
+        <td>{{ $produto->id }}</td>
+        <td>{{ $produto->nome }}</td>
+        
+        <td>R$ {{ number_format($produto->preco, 2, ',', '.') }}</td>
 
+        <td>
+            <a href="{{ route('produtos.show', $produto->id) }}" class="btn btn-info btn-sm">
+                Ver Detalhes
+            </a>
+            </td>
+    </tr>
+    @endforeach
+</tbody>
     <div class="card">
         <div class="card-body">
             <div class="table-responsive">
@@ -24,27 +39,24 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($produtos as $produto)
-                        <tr>
-                            <td>{{ $produto->id }}</td>
-                            
-                            <td>{{ $produto->nome }}</td>
-                            
-                            <td>R$ {{ number_format($produto->preco, 2, ',', '.') }}</td>
-                            
-                            <td class="text-center">
-                                <a href="{{ route('produtos.edit', $produto->id) }}" class="btn btn-warning btn-sm" title="Editar">
-                                    <i class="bi bi-pencil-fill"></i>
-                                </a>
+                        <td class="text-center">
+    
+    <a href="{{ route('produtos.show', $produto->id) }}" class="btn btn-info btn-sm" title="Ver Detalhes">
+        <i class="bi bi-eye-fill"></i>
+    </a>
 
-                                <form action="{{ route('produtos.destroy', $produto->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este produto?')">
-                                    @csrf @method('DELETE') <button type="submit" class="btn btn-danger btn-sm" title="Excluir">
-                                        <i class="bi bi-trash-fill"></i>
-                                    </button>
-                                </form>
-                            </td>
-                        </tr>
-                        @endforeach
+    <a href="{{ route('produtos.edit', $produto->id) }}" class="btn btn-warning btn-sm" title="Editar">
+        <i class="bi bi-pencil-fill"></i>
+    </a>
+
+    <form action="{{ route('produtos.destroy', $produto->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este produto?')">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="btn btn-danger btn-sm" title="Excluir">
+            <i class="bi bi-trash-fill"></i>
+        </button>
+    </form>
+</td>
                     </tbody>
                 </table>
             </div>

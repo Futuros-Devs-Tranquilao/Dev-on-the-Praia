@@ -38,6 +38,16 @@ Route::get('/teste', function () {
     return "Laravel tá rodando de boa!";
 }); 
 
+
+// routes/web.php
+
+
+// Esta única linha cria a rota 'produtos.show' e todas as outras.
+Route::resource('produtos', ProdutoController::class);
+
+// Se não quiser usar o resource, você pode definir apenas a rota 'show':
+// Route::get('/produtos/{id}', [ProdutoController::class, 'show'])->name('produtos.show');
+
 // Arquivos de rotas adicionais
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
