@@ -1,25 +1,37 @@
-<div class="container"> <h2>Detalhes do Produto</h2>
+@extends('layouts.app')
+
+@section('title', 'Detalhes do Produto')
+
+@section('content')
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="mb-0"><i class="bi bi-eye-fill"></i> Detalhes do Produto</h1>
+        
+        <a href="{{ route('produtos.index') }}" class="btn btn-secondary">
+            &larr; Voltar para a lista
+        </a>
+    </div>
 
     <div class="card">
         <div class="card-body">
             
-            <h5 class="card-title">{{ $produto->nome }}</h5>
+            <h3 class="card-title">{{ $produto->nome }}</h3>
             
-            <h6 class="card-subtitle mb-2 text-muted">
+            <h5 class="card-subtitle mb-3 text-muted">
                 Preço: R$ {{ number_format($produto->preco, 2, ',', '.') }}
-            </h6>
+            </h5>
             
+            <hr>
+
             <p class="card-text">
-                {{ $produto->descricao ?? 'Produto sem descrição.' }}
+                <strong>Detalhes do Produto:</strong>
+                
+                <div style="white-space: pre-wrap; font-family: inherit;">{{ $produto->detalhes ?? 'Este produto não possui detalhes adicionais.' }}</div>
             </p>
             
-            <p><strong>ID:</strong> {{ $produto->id }}</p>
-            <p><strong>Estoque:</strong> {{ $produto->estoque ?? 0 }}</p>
+            <hr>
+
+            <p><strong>ID do Produto:</strong> {{ $produto->id }}</p>
             </div>
     </div>
     
-    <a href="{{ route('produtos.index') }}" class="btn btn-primary mt-3">
-        &larr; Voltar para a lista
-    </a>
-
-</div>
+@endsection

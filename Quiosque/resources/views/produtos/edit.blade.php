@@ -1,106 +1,61 @@
-<?php
+@extends('layouts.app')
 
-namespace App\Http\Controllers;
+@section('title', 'Editar Produto')
 
-// 1. Verifique se as importações estão corretas
-use App\Models\Produto;
-use Illuminate\Http\Request;
-// 'Rule' não é necessário aqui, pois não temos um campo 'unique'
+@section('content')
+    <h1 class="mb-3"><i class="bi bi-pencil-fill"></i> Editar Produto</h1>
 
-class ProdutoController extends Controller
-{
-    /**
-     * READ (Listar todos)
-     */
-    public function index()
-    {
-        $produtos = Produto::all();
-        return view('produtos.index', ['produtos' => $produtos]);
-    }
+    <div class="card">
+        <div class="card-body">
 
-    /**
-     * READ (Mostrar formulário de criação)
-     */
-    public function create()
-    {
-        // Garante que está retornando a view de produtos
-        return view('produtos.create');
-    }
+            <form action="{{ route('produtos.update', $produto->id) }}" method="POST">
+                @csrf
+                @method('PUT') <div class="row">
+                    <div class="col-md-8 mb-3">
+                        <label for="nome" class="form-label">Nome do Produto:</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="nome" 
+                               name="nome" 
+                               value="{{ old('nome', $produto->nome) }}" 
+                               required>
+                    </div>
 
-    /**
-     * CREATE (Salvar no banco)
-     */
-    public function store(Request $request)
-    {
-        // 1. Validação (ajuste as regras conforme precisar)
-        $data = $request->validate([
-            'nome' => 'required|string|max:255',
-            'preco' => 'required|numeric|min:0',
-            'descricao' => 'nullable|string',
-        ]);
-
-        // 2. Cria o produto
-        Produto::create($data);
-
-        // 3. A CORREÇÃO: Redireciona para a lista com mensagem de sucesso
-        return redirect()->route('produtos.index')
-                         ->with('success', 'Produto cadastrado com sucesso!');
-    }
-
-    /**
-     * READ (Mostrar um item específico - Opcional)
-     */
-    public function show(Produto $produto)
-    {
-        return view('produtos.show', ['produto' => $produto]);
-    }
-
-    /**
-     * READ (Mostrar formulário de edição)
-     * Este é o método que provavelmente estava faltando.
-     */
-    public function edit(Produto $produto)
-    {
-        return view('produtos.edit', ['produto' => $produto]);
-    }
-
-    /**
-     * UPDATE (Atualizar no banco)
-     */
-    public function update(Request $request, Produto $produto)
-    {
-        // 1. Validação
-        $data = $request->validate([
-            'nome' => 'required|string|max:255',
-            'preco' => 'required|numeric|min:0',
-            'descricao' => 'nullable|string',
-        ]);
-
-        // 2. Atualiza o produto
-        $produto->update($data);
-
-        // 3. A CORREÇÃO: Redireciona para a lista com mensagem de sucesso
-        return redirect()->route('produtos.index')
-                         ->with('success', 'Produto atualizado com sucesso!');
-    }
-
-    /**
-     * DELETE (Remover do banco)
-     */
-    public function destroy(Produto $produto)
-    {
-        try {
-            
-            // 1. Deleta o produto
-            $produto->delete();
+                    <div class="col-md-4 mb-3">
+                        <label for="preco" class="form-label">Preço:</label>
+                        <input type="number" 
+                               step="0.01" 
+                               class="form-control" 
+                               id="preco" 
+                               name="preco"
+                               value="{{ old('preco', $produto->preco) }}"
+                               required>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <label for="detalhes" class="form-label">Detalhes (Opcional):</label>
+                        <textarea class="form-control" 
+                                  id="detalhes" 
+                                  name="detalhes" 
+                                  rows="4">{{ old('detalhes', $produto->detalhes) }}</textarea>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary me-2">
+                        <i class="bi bi-check-lg"></i> Atualizar Produto
+                    </button>
+                    
+                    <a href="{{ route('produtos.index') }}" class="btn btn-secondary">
+                        <i class="bi bi-x-lg"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
     
-            // 2. A CORREÇÃO: Redireciona de volta para a lista com a mensagem de sucesso
-            return redirect()->route('produtos.index')
-                             ->with('success', 'Produto excluído com sucesso!');
-                             
-        } catch (\Exception $e) {
-            return redirect()->route('produtos.index')
-                             ->with('error', 'Erro ao excluir o produto.');
-        }
-    }
-}
+@endsection

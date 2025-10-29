@@ -10,26 +10,36 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::table('produtos', function (Blueprint $table) {
-            // Adiciona a coluna de preço
-            // Usamos decimal para dinheiro (8 dígitos no total, 2 depois da vírgula)
-            $table->decimal('preco', 8, 2)->after('quantDesejada');
-            
-            // Adiciona a coluna de detalhes
-            // Usamos text para descrições longas e nullable() por ser opcional
-            $table->text('detalhes')->nullable()->after('preco');
-        });
-    }
+{
+    Schema::table('produtos', function (Blueprint $table) {
 
-    /**
-     * Reverse the migrations.
-     */
+        // Só adiciona 'preco' se ela NÃO existir
+        if (!Schema::hasColumn('produtos', 'preco')) {
+            $table->decimal('preco', 8, 2);
+        }
+
+        // Só adiciona 'detalhes' se ela NÃO existir
+        if (!Schema::hasColumn('produtos', 'detalhes')) {
+            $table->text('detalhes')->nullable();
+        }
+
+    });
+}
+
     public function down(): void
-    {
-        Schema::table('produtos', function (Blueprint $table) {
-            // Remove as colunas se a migration for revertida
-            $table->dropColumn(['preco', 'detalhes']);
-        });
-    }
+{
+    Schema::table('produtos', function (Blueprint $table) {
+
+        // Só remove 'preco' se ela EXISTIR
+        if (Schema::hasColumn('produtos', 'preco')) {
+            $table->dropColumn('preco');
+        }
+
+        // Só remove 'detalhes' se ela EXISTIR
+        if (Schema::hasColumn('produtos', 'detalhes')) {
+            $table->dropColumn('detalhes');
+        }
+
+    });
+}
 };

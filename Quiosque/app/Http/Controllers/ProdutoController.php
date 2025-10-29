@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-// 1. Verifique se as importações estão corretas
 use App\Models\Produto;
 use Illuminate\Http\Request;
-// 'Rule' não é necessário aqui, pois não temos um campo 'unique'
 
 class ProdutoController extends Controller
 {
@@ -23,7 +21,6 @@ class ProdutoController extends Controller
      */
     public function create()
     {
-        // Garante que está retornando a view de produtos
         return view('produtos.create');
     }
 
@@ -32,36 +29,32 @@ class ProdutoController extends Controller
      */
     public function store(Request $request)
     {
-        // 1. Validação (ajuste as regras conforme precisar)
+        // 1. Validação
         $data = $request->validate([
             'nome' => 'required|string|max:255',
             'preco' => 'required|numeric|min:0',
-            'descricao' => 'nullable|string',
+            'detalhes' => 'nullable|string', // <-- CORREÇÃO AQUI
         ]);
 
-        // 2. Cria o produto
+        // 2. Cria o produto (agora $data inclui 'detalhes')
         Produto::create($data);
 
-        // 3. A CORREÇÃO: Redireciona para a lista com mensagem de sucesso
+        // 3. Redireciona
         return redirect()->route('produtos.index')
                          ->with('success', 'Produto cadastrado com sucesso!');
     }
 
     /**
-     * READ (Mostrar um item específico - Opcional)
+     * READ (Mostrar um item específico)
      */
-    public function show($id) // 2. Recebe o ID da rota
+    public function show($id)
     {
-        // 3. Busca o produto no banco. Se não achar, dá erro 404
         $produto = Produto::findOrFail($id);
-
-        // 4. Retorna a view de detalhes, enviando o produto encontrado
         return view('produtos.show', compact('produto'));
     }
 
     /**
      * READ (Mostrar formulário de edição)
-     * Este é o método que provavelmente estava faltando.
      */
     public function edit(Produto $produto)
     {
@@ -77,13 +70,13 @@ class ProdutoController extends Controller
         $data = $request->validate([
             'nome' => 'required|string|max:255',
             'preco' => 'required|numeric|min:0',
-            'descricao' => 'nullable|string',
+            'detalhes' => 'nullable|string', // <-- CORREÇÃO AQUI
         ]);
 
-        // 2. Atualiza o produto
+        // 2. Atualiza o produto (agora $data inclui 'detalhes')
         $produto->update($data);
 
-        // 3. A CORREÇÃO: Redireciona para a lista com mensagem de sucesso
+        // 3. Redireciona
         return redirect()->route('produtos.index')
                          ->with('success', 'Produto atualizado com sucesso!');
     }
@@ -94,19 +87,12 @@ class ProdutoController extends Controller
     public function destroy(Produto $produto)
     {
         try {
-            
-            // 1. Deleta o produto
             $produto->delete();
-    
-            // 2. A CORREÇÃO: Redireciona de volta para a lista com a mensagem de sucesso
             return redirect()->route('produtos.index')
                              ->with('success', 'Produto excluído com sucesso!');
-                             
         } catch (\Exception $e) {
             return redirect()->route('produtos.index')
                              ->with('error', 'Erro ao excluir o produto.');
         }
     }
-
-    
 }
