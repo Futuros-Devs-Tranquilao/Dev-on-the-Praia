@@ -4,10 +4,9 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProdutoController;
+use App\Http\Controllers\HomeController;
 
-Route::get('/', function () {
-    return Inertia::render('welcome');
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/notificacoes', function () {
     return Inertia::render('Notificacoes'); // O nome do seu novo componente
@@ -51,3 +50,14 @@ Route::resource('produtos', ProdutoController::class);
 // Arquivos de rotas adicionais
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
+
+
+use App\Http\Controllers\VendaController;
+
+// Rota que o seu PDV (Front-end) vai chamar para finalizar a venda
+Route::post('/finalizar-venda', [VendaController::class, 'store'])->name('vendas.store');
+
+// Rota para mostrar a página do PDV (que faremos no Passo 4)
+Route::get('/pdv', [VendaController::class, 'index'])->name('pdv.index');
+
+?>

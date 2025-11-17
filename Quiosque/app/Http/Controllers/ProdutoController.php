@@ -33,10 +33,11 @@ class ProdutoController extends Controller
         $data = $request->validate([
             'nome' => 'required|string|max:255',
             'preco' => 'required|numeric|min:0',
-            'detalhes' => 'nullable|string', // <-- CORREÇÃO AQUI
+            'quant' => 'required|integer|min:0', // <-- ADICIONADO AQUI
+            'detalhes' => 'nullable|string',
         ]);
 
-        // 2. Cria o produto (agora $data inclui 'detalhes')
+        // 2. Cria o produto (agora $data inclui 'quant')
         Produto::create($data);
 
         // 3. Redireciona
@@ -70,10 +71,11 @@ class ProdutoController extends Controller
         $data = $request->validate([
             'nome' => 'required|string|max:255',
             'preco' => 'required|numeric|min:0',
-            'detalhes' => 'nullable|string', // <-- CORREÇÃO AQUI
+            'quant' => 'required|integer|min:0', // <-- ADICIONADO AQUI
+            'detalhes' => 'nullable|string',
         ]);
 
-        // 2. Atualiza o produto (agora $data inclui 'detalhes')
+        // 2. Atualiza o produto (agora $data inclui 'quant')
         $produto->update($data);
 
         // 3. Redireciona

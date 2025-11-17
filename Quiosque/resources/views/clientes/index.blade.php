@@ -20,8 +20,7 @@
                             <th>ID</th>
                             <th>Nome</th>
                             <th>Email</th>
-                            <th class="text-center">Ações</th>
-                        </tr>
+                            <th class="text-center">Ações</th> </tr>
                     </thead>
                     <tbody>
                         @foreach ($clientes as $cliente)
@@ -34,6 +33,10 @@
                             
                             <td class="text-center">
                                 
+                                <a href="{{ route('clientes.show', $cliente->id) }}" class="btn btn-info btn-sm" title="Ver Histórico">
+                                    <i class="bi bi-eye-fill"></i>
+                                </a>
+
                                 <a href="{{ route('clientes.edit', $cliente->id) }}" class="btn btn-warning btn-sm" title="Editar">
                                     <i class="bi bi-pencil-fill"></i>
                                 </a>
@@ -48,3 +51,10 @@
                             </td>
                         </tr>
                         @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+@endsection

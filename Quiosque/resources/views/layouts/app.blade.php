@@ -55,6 +55,8 @@
             margin-top: auto;
         }
     </style>
+    
+    @stack('styles')
 </head>
 <body>
 
@@ -67,7 +69,15 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                
+                <ul class="navbar-nav ms-auto align-items-center">
+                    
+                    <li class="nav-item me-3">
+                        <a class="nav-link fw-bold" href="{{ route('pdv.index') }}" style="font-size: 1.1rem;">
+                            <i class="bi bi-cash-register-fill"></i> Caixa (PDV)
+                        </a>
+                    </li>
+                    
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('produtos.index') }}">
                             <i class="bi bi-box-seam"></i> Produtos
@@ -79,7 +89,7 @@
                         </a>
                     </li>
                 </ul>
-            </div>
+                </div>
         </div>
     </nav>
 
@@ -103,5 +113,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    @stack('scripts')
 </body>
 </html>

@@ -22,7 +22,7 @@
                             <th>ID</th>
                             <th>Nome</th>
                             <th>Preço</th>
-                            <th class="text-center">Ações</th>
+                            <th>Estoque</th> <th class="text-center">Ações</th>
                         </tr>
                     </thead>
                     
@@ -33,7 +33,7 @@
                             <td>{{ $produto->nome }}</td>
                             <td>R$ {{ number_format($produto->preco, 2, ',', '.') }}</td>
                             
-                            <td class="text-center">
+                            <td>{{ $produto->quant }}</td> <td class="text-center">
                                 
                                 <a href="{{ route('produtos.show', $produto->id) }}" class="btn btn-info btn-sm" title="Ver Detalhes">
                                     <i class="bi bi-eye-fill"></i>
@@ -52,7 +52,8 @@
                                 </form>
                             </td>
                         </tr>
-                        @endforeach </tbody>
+                        @endforeach 
+                    </tbody>
                 </table>
             </div>
         </div>
