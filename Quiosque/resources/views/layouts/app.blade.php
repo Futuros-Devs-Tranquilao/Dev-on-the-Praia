@@ -71,24 +71,63 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 
                 <ul class="navbar-nav ms-auto align-items-center">
-                    
-                    <li class="nav-item me-3">
-                        <a class="nav-link fw-bold" href="{{ route('pdv.index') }}" style="font-size: 1.1rem;">
-                            <i class="bi bi-cash-register-fill"></i> Caixa (PDV)
+    
+    <li class="nav-item me-3">
+        <a class="nav-link fw-bold" href="{{ route('pdv.index') }}" style="font-size: 1.1rem;">
+            <i class="bi bi-cash-register-fill"></i> Caixa (PDV)
+        </a>
+    </li>
+
+    @auth
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('produtos.index') }}">
+                <i class="bi bi-box-seam"></i> Produtos
+            </a>
+        </li>
+        <li class="nav-item me-3">
+            <a class="nav-link" href="{{ route('clientes.index') }}">
+                <i class="bi bi-people-fill"></i> Clientes
+            </a>
+        </li>
+
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle"></i> {{ Auth::user()->name }}
+                <span class="badge bg-light text-dark ms-1" style="font-size: 0.7rem;">
+                    {{ strtoupper(Auth::user()->role) }}
+                </span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                
+                @if(Auth::user()->role == 'dono')
+                    <li>
+                        <a class="dropdown-item text-warning" href="{{ route('usuarios.index') }}">
+                            <i class="bi bi-shield-lock"></i> Gerenciar Equipe
                         </a>
                     </li>
-                    
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('produtos.index') }}">
-                            <i class="bi bi-box-seam"></i> Produtos
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('clientes.index') }}">
-                            <i class="bi bi-people-fill"></i> Clientes
-                        </a>
-                    </li>
-                </ul>
+                    <li><hr class="dropdown-divider"></li>
+                @endif
+
+                <li>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="dropdown-item text-danger">
+                            <i class="bi bi-box-arrow-right"></i> Sair
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </li>
+
+    @else
+        <li class="nav-item">
+            <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm ms-3">
+                <i class="bi bi-lock-fill"></i> Área ADM
+            </a>
+        </li>
+    @endauth
+
+</ul>
                 </div>
         </div>
     </nav>

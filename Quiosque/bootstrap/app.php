@@ -14,13 +14,24 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        
+        // Código que já existia
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
+        // Código que já existia
         $middleware->web(append: [
             HandleAppearance::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);
+
+        // 
+        // 🚀 ADICIONE O SEU ALIAS "ROLE" AQUI 🚀
+        //
+        $middleware->alias([
+            'role' => \App\Http\Middleware\CheckRole::class,
+        ]);
+        
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
