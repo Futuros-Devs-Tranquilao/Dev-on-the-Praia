@@ -6,7 +6,13 @@ use App\Http\Controllers\ProdutoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\VendaController;
 use App\Http\Controllers\AuthController; 
-use App\Http\Controllers\UserController; 
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\ChamadoController;
+
+Route::get('/', function () {
+    return redirect()->route('chamados.create');
+});
+
 
 /*
 |--------------------------------------------------------------------------
@@ -47,7 +53,8 @@ Route::middleware(['auth'])->group(function () {
     // 🚀 CORREÇÃO: O Logout agora está aqui! 🚀
     // Agora o funcionário consegue sair.
     Route::post('logout', [AuthController::class, 'logout'])->name('logout');
-
+    Route::get('/abrir-chamado', [ChamadoController::class, 'create'])->name('chamados.create');
+    Route::post('/abrir-chamado', [ChamadoController::class, 'store'])->name('chamados.store');
 });
 
 
@@ -60,6 +67,7 @@ Route::middleware(['auth', 'role:adm,dono'])->group(function () {
     // Gestão de Produtos e Clientes
     Route::resource('produtos', ProdutoController::class);
     Route::resource('clientes', ClienteController::class);
+    Route::get('/chamados', [ChamadoController::class, 'index'])->name('chamados.index');
 });
 
 
