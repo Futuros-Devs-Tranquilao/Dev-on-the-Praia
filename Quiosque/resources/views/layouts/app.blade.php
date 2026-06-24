@@ -77,6 +77,9 @@
             <i class="bi bi-cash-register-fill"></i> Caixa (PDV)
         </a>
     </li>
+    <li class="nav-item me-3">
+        <a class="nav-link" href="{{ route('chamados.create') }}">Abrir Chamado</a>
+    </li>
 
     @auth
         <li class="nav-item">
@@ -87,6 +90,10 @@
         <li class="nav-item me-3">
             <a class="nav-link" href="{{ route('clientes.index') }}">
                 <i class="bi bi-people-fill"></i> Clientes
+            </a>
+        </li>
+        <li class="nav-item me-3">
+            <a class="nav-link" href="{{ route('chamados.index') }}">Listar Chamados</a>
             </a>
         </li>
 
